@@ -19,6 +19,7 @@ g = GCS.GraphModel(Graphs.SimpleDiGraph(),
             optimizer_with_attributes(Hypatia.Optimizer, MOI.Silent() => false),
     )
 )
+println(g)
 
 # Construct the graph
 Graphs.add_vertices!(g, 5)
@@ -26,6 +27,8 @@ Graphs.add_vertices!(g, 5)
 # Create programs on vertices
 x = Vector{Vector{VariableRef}}(undef, 0)
 for v in Graphs.vertices(g) push!(x, @variable(GCS.Vertex(g, v), [1:2])) end
+
+####################################################
 
 # Centers
 C = [
@@ -98,4 +101,4 @@ for v in filter(x -> Graphs.degree(sol,x) > 0, Graphs.vertices(sol))
     scatter!(p, [getindex(xv[v], 1)], [getindex(xv[v], 2)], label = "$v", markerstrokewidth=0)
 end
 
-p
+display(p);

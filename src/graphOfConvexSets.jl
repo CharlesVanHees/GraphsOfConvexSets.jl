@@ -1,7 +1,42 @@
+"""
+    GraphModel{T, G <: Graphs.AbstractGraph{T}, M <: JuMP.AbstractModel} <: Graphs.AbstractGraph{T}
+
+An [`Graphs.AbstractGraph`](@ref) that represents a Graph of Convex Sets.
+
+A GCS is represented by a graph and a JuMP model.
+"""
 struct GraphModel{T, G <: Graphs.AbstractGraph{T}, M <: JuMP.AbstractModel} <: Graphs.AbstractGraph{T}
     graph::G
     model::M
 
+    """
+        GraphModel(g::G[, @nospecialize(optimizer_factory = none); kwargs...]) where {T, G <: Graphs.AbstractGraph{T}}
+
+    Return a GraphModel with G as graphstructure and initializing the JuMP model with the optional optimizer_factory.
+
+    # Examples
+    ```jldoctest
+    julia> g = GCS.GraphModel(Graphs.SimpleDiGraph(),
+               optimizer_with_attributes(
+                   Pajarito.Optimizer,
+                   "oa_solver" => optimizer_with_attributes(
+                       HiGHS.Optimizer,
+                       MOI.Silent() => false,
+                       "mip_feasibility_tolerance" => 1e-8,
+                       "mip_rel_gap" => 1e-6,
+                   ),
+                   "conic_solver" =>
+                       optimizer_with_attributes(Hypatia.Optimizer, MOI.Silent() => false),
+               )
+           )
+GraphsOfConvexSets.GraphModel{Int64, Graphs.SimpleGraphs.SimpleDiGraph{Int64}, Model}(Graphs.SimpleGraphs.SimpleDiGraph{Int64}(0, Vector{Int64}[], Vector{Int64}[]), A JuMP Model
+├ solver: Pajarito
+├ objective_sense: FEASIBILITY_SENSE
+├ num_variables: 0
+├ num_constraints: 0
+└ Names registered in the model: none)
+    ```
+    """
     function GraphModel(
         g::G,
         @nospecialize(optimizer_factory = nothing);

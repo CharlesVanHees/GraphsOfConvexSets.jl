@@ -45,7 +45,7 @@ GraphsOfConvexSets.GraphModel{Int64, Graphs.SimpleGraphs.SimpleDiGraph{Int64}, M
 ```
 
 !!! note
-    Solving a problem on a GCS requires a Mixed Integer solver
+    Solving a problem on a GCS requires a MIP solver
     If all the constraints are linear, you may choose a MILP solver.
     Yet, if your GCS has feasible sets described by conic (non-linear) constraints, you must choose a MISOCP.
     See [Supported solvers](https://jump.dev/JuMP.jl/stable/installation/#Supported-solvers) for a list of available solvers.

@@ -17,24 +17,24 @@ struct GraphModel{T, G <: Graphs.AbstractGraph{T}, M <: JuMP.AbstractModel} <: G
     # Examples
     ```jldoctest
     julia> g = GCS.GraphModel(Graphs.SimpleDiGraph(),
-               optimizer_with_attributes(
-                   Pajarito.Optimizer,
-                   "oa_solver" => optimizer_with_attributes(
-                       HiGHS.Optimizer,
-                       MOI.Silent() => false,
-                       "mip_feasibility_tolerance" => 1e-8,
-                       "mip_rel_gap" => 1e-6,
-                   ),
-                   "conic_solver" =>
-                       optimizer_with_attributes(Hypatia.Optimizer, MOI.Silent() => false),
-               )
-           )
-GraphsOfConvexSets.GraphModel{Int64, Graphs.SimpleGraphs.SimpleDiGraph{Int64}, Model}(Graphs.SimpleGraphs.SimpleDiGraph{Int64}(0, Vector{Int64}[], Vector{Int64}[]), A JuMP Model
-├ solver: Pajarito
-├ objective_sense: FEASIBILITY_SENSE
-├ num_variables: 0
-├ num_constraints: 0
-└ Names registered in the model: none)
+                optimizer_with_attributes(
+                    Pajarito.Optimizer,
+                    "oa_solver" => optimizer_with_attributes(
+                        HiGHS.Optimizer,
+                        MOI.Silent() => false,
+                        "mip_feasibility_tolerance" => 1e-8,
+                        "mip_rel_gap" => 1e-6,
+                    ),
+                    "conic_solver" =>
+                        optimizer_with_attributes(Hypatia.Optimizer, MOI.Silent() => false),
+                )
+            )
+    GraphsOfConvexSets.GraphModel{Int64, Graphs.SimpleGraphs.SimpleDiGraph{Int64}, Model}(Graphs.SimpleGraphs.SimpleDiGraph{Int64}(0, Vector{Int64}[], Vector{Int64}[]), A JuMP Model
+    ├ solver: Pajarito
+    ├ objective_sense: FEASIBILITY_SENSE
+    ├ num_variables: 0
+    ├ num_constraints: 0
+    └ Names registered in the model: none)
     ```
     """
     function GraphModel(
@@ -42,15 +42,9 @@ GraphsOfConvexSets.GraphModel{Int64, Graphs.SimpleGraphs.SimpleDiGraph{Int64}, M
         @nospecialize(optimizer_factory = nothing);
         kwargs...
     ) where {T, G <: Graphs.AbstractGraph{T}}
-        if optimizer_factory !== nothing
-            return new{T, G, JuMP.Model}(g, JuMP.Model(() -> Optimizer(optimizer_factory); kwargs...))
-        else
-            return new{T, G, JuMP.Model}(g, JuMP.Model(; kwargs...))
-        end
+        new{T, G, JuMP.Model}(g, JuMP.Model(optimizer_factory, kwargs...))
     end
 end
-Base.broadcastable(g::GraphModel) = Ref(g)
-JuMP.object_dictionary(g::GraphModel) = JuMP.object_dictionary(g.model)
 
 Graphs.nv(g::GraphModel) = Graphs.nv(g.graph)
 Graphs.vertices(g::GraphModel) = Graphs.vertices(g.graph)
@@ -71,7 +65,9 @@ Graphs.is_directed(g::GraphModel) = Graphs.is_directed(g.graph)
 Graphs.inneighbors(g::GraphModel, v::I) where {I <: Integer} = Graphs.inneighbors(g.graph, v)
 Graphs.outneighbors(g::GraphModel, v::I) where {I <: Integer} = Graphs.outneighbors(g.graph, v)
 
+
 ####################################################################################
+
 
 struct Vertex{M <: JuMP.AbstractModel, T<:Integer} <: JuMP.AbstractModel
     g::GraphModel

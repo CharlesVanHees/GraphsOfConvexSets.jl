@@ -1,4 +1,4 @@
-# Inspired from https://github.com/TobiaMarcucci/gcspy/blob/main/examples/shortest_path/shortest_path.py
+# Inspired from https://github.com/TobiaMarcucci/gcsopt/blob/main/examples/shortest_path/shortest_path.py
 
 using JuMP
 import Pajarito, HiGHS, Hypatia

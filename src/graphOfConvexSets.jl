@@ -50,6 +50,7 @@ Graphs.nv(g::GraphModel) = Graphs.nv(g.graph)
 Graphs.vertices(g::GraphModel) = Graphs.vertices(g.graph)
 Graphs.has_vertex(g::GraphModel, v::Integer) = Graphs.has_vertex(g.graph, v)
 Graphs.add_vertex!(g::GraphModel) = Graphs.add_vertex!(g.graph)
+Graphs.add_vertices!(g::GraphModel, n::Integer) = Graphs.add_vertices!(g.graph, n)
 Graphs.rem_vertex!(g::GraphModel, v::Integer) = Graphs.rem_vertex!(g.graph, v)
 # TODO : Remove variables, constraints and cost associated to v when removing v
 
@@ -182,6 +183,6 @@ function shortest_path(g::GraphModel{T,G,M}, s::T, t::T) where {M,T,G}
     Graphs.has_vertex(g, s) || Graphs.has_vertex(g, t) || throw(ArgumentError("The graph g does not have either vertex $(s), either vertex $(t)."))
 
     JuMP.set_objective_sense(g.model, MOI.MIN_SENSE)
-    MOI.set(g.model, Problem(), ShortestPathProblem(1,2))
+    MOI.set(g.model, Problem(), ShortestPathProblem(s,t))
     JuMP.optimize!(g.model)
 end

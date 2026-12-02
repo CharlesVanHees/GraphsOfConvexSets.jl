@@ -8,4 +8,4 @@ Pajarito = "2f354839-79df-5901-9f0a-cdb2aac6fe30"
 Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 
 [sources]
-GraphsOfConvexSets = {url = "https://github.com/CharlesVanHees/GraphsOfConvexSets.jl"}
+GraphsOfConvexSets = {rev = "main", url = "https://github.com/CharlesVanHees/GraphsOfConvexSets.jl"}
